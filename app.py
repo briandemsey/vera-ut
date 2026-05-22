@@ -21,7 +21,6 @@ UT_GOLD = "#F0B323"
 UT_GRAY = "#6C757D"
 PALETTE = [UT_BLUE, UT_RED, UT_LIGHT_BLUE, UT_GOLD, UT_GRAY, "#2E8B57", "#FF6347"]
 
-PASSWORD = "vera2026"
 
 # ---------------------------------------------------------------------------
 # Synthetic data generators
@@ -155,33 +154,6 @@ def build_language_data() -> pd.DataFrame:
     return pd.DataFrame(langs, columns=["Language", "Count", "Pct"])
 
 
-# ---------------------------------------------------------------------------
-# Auth gate
-# ---------------------------------------------------------------------------
-def check_password() -> bool:
-    if st.session_state.get("authenticated"):
-        return True
-    st.markdown(
-        f"""
-        <div style="text-align:center;padding:3rem 1rem 1rem 1rem;">
-            <h1 style="color:{UT_BLUE};">🏔️ VERA Utah</h1>
-            <p style="color:{UT_GRAY};font-size:1.1rem;">
-                English Learner Insight Dashboard
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    with st.form("login"):
-        pwd = st.text_input("Password", type="password", placeholder="Enter password")
-        submit = st.form_submit_button("Enter", use_container_width=True)
-    if submit:
-        if pwd == PASSWORD:
-            st.session_state["authenticated"] = True
-            st.rerun()
-        else:
-            st.error("Incorrect password.")
-    return False
 
 
 # ---------------------------------------------------------------------------
@@ -487,9 +459,6 @@ PAGES = {
 
 
 def main():
-    if not check_password():
-        return
-
     inject_css()
 
     with st.sidebar:
